@@ -1,0 +1,51 @@
+configuration:
+  xtream_server:
+    name: Xtream server
+    description: The panel the hub reads the catalog from, e.g. http://panel.example.com:8080. The hub never streams video itself.
+  xtream_username:
+    name: Xtream username
+  xtream_password:
+    name: Xtream password
+    description: Never written to the log.
+  stream_format:
+    name: Live stream format
+    description: ts (default) or m3u8.
+  player_token:
+    name: Player token
+    description: The token the players use (Settings > Central (hub) > Token do hub). Leave empty to generate one on the first start; it is then stored in the app and shown here. At least 32 characters A-Z a-z 0-9 . _ ~ -.
+  client_token:
+    name: Client token
+    description: The token Home Assistant (REST, MCP, events) uses. Leave empty to generate one; the IPTV hub integration receives it through discovery. Must differ from the player token.
+  port:
+    name: Port
+    description: Port of the hub on the Home Assistant host (host network). Players connect to ws://<Home Assistant IP>:<port>.
+  default_device:
+    name: Default player
+    description: Player used when a request names none (otherwise the only one connected), e.g. sala.
+  default_profile:
+    name: Default profile
+    description: Id of the profile every player starts on.
+  catalog_refresh:
+    name: Catalog refresh
+    description: How often the catalog is refreshed from the panel, e.g. 6h, 90m, 1d (at least 5m).
+  history_retention_days:
+    name: History retention (days)
+    description: Watch history not updated for this many days is deleted; 0 keeps it forever.
+  device_wait_seconds:
+    name: Player wait (seconds)
+    description: How long a play request waits for a known player that is off or in standby; 0 never waits.
+  relay:
+    name: Players control each other
+    description: Let players control each other through the hub ("Tocar em").
+  share_account:
+    name: Share the Xtream account
+    description: Send the Xtream account (password included) to the players, so a new player only needs the hub address and the player token.
+  imdb_ratings:
+    name: IMDb ratings
+    description: Show IMDb ratings of movies and series. The hub downloads IMDb's non-commercial dataset once a day; personal, non-commercial use only.
+  tmdb_api_key:
+    name: TMDB key
+    description: Optional, your own TMDB key (v3 key or v4 token), used only to find a title's IMDb id when the panel gives none.
+  log_level:
+    name: Log level
+    description: debug, info, warn or error. Tokens and passwords are never logged.

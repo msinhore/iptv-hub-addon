@@ -1,0 +1,51 @@
+configuration:
+  xtream_server:
+    name: Servidor Xtream
+    description: O painel de onde a central lê o catálogo, por exemplo http://painel.exemplo.com:8080. A central nunca transmite vídeo.
+  xtream_username:
+    name: Usuário Xtream
+  xtream_password:
+    name: Senha Xtream
+    description: Nunca aparece no log.
+  stream_format:
+    name: Formato dos canais ao vivo
+    description: ts (padrão) ou m3u8.
+  player_token:
+    name: Token dos players
+    description: O token que os players usam (Configurações > Central (hub) > Token do hub). Deixe vazio para gerar um na primeira inicialização; ele fica guardado no app e aparece aqui. Pelo menos 32 caracteres A-Z a-z 0-9 . _ ~ -.
+  client_token:
+    name: Token do cliente
+    description: O token que o Home Assistant (REST, MCP, eventos) usa. Deixe vazio para gerar um; a integração IPTV hub o recebe pela descoberta. Precisa ser diferente do token dos players.
+  port:
+    name: Porta
+    description: Porta da central no host do Home Assistant (rede do host). Os players conectam em ws://<IP do Home Assistant>:<porta>.
+  default_device:
+    name: Player padrão
+    description: Player usado quando o pedido não diz qual (senão, o único conectado), por exemplo sala.
+  default_profile:
+    name: Perfil padrão
+    description: Id do perfil em que todo player começa.
+  catalog_refresh:
+    name: Atualização do catálogo
+    description: De quanto em quanto tempo o catálogo é atualizado no painel, por exemplo 6h, 90m, 1d (no mínimo 5m).
+  history_retention_days:
+    name: Guardar histórico (dias)
+    description: Histórico sem atualização há mais dias que isso é apagado; 0 guarda para sempre.
+  device_wait_seconds:
+    name: Espera pelo player (segundos)
+    description: Quanto tempo um pedido para tocar espera um player conhecido que está desligado ou em standby; 0 não espera.
+  relay:
+    name: Players controlam uns aos outros
+    description: Permite que um player controle outro pela central ("Tocar em").
+  share_account:
+    name: Compartilhar a conta Xtream
+    description: Envia a conta Xtream (com a senha) aos players, para que um player novo só precise do endereço da central e do token dos players.
+  imdb_ratings:
+    name: Notas do IMDb
+    description: Mostra as notas do IMDb de filmes e séries. A central baixa o conjunto de dados não comercial do IMDb uma vez por dia; só para uso pessoal, não comercial.
+  tmdb_api_key:
+    name: Chave do TMDB
+    description: Opcional, a sua chave do TMDB (chave v3 ou token v4), usada só para achar o id do IMDb quando o painel não informa.
+  log_level:
+    name: Nível de log
+    description: debug, info, warn ou error. Tokens e senhas nunca vão para o log.
