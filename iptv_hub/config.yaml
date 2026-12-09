@@ -1,5 +1,5 @@
 name: IPTV hub
-version: "0.1.0"
+version: "0.2.0"
 slug: iptv_hub
 description: Central hub of the IPTV players (catalog, voice, Home Assistant)
 url: https://github.com/msinhore/iptv-hub-addon

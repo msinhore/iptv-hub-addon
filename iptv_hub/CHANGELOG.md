@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Per-profile live quality filter (4K, FHD, HD, SD, untagged): the hub
+  stores `liveQualities` on each profile, applies it to the channel list,
+  voice commands and Home Assistant browse/search, and prefers FHD > HD >
+  SD > 4K when a channel exists in several qualities. Needs the IPTV hub
+  integration 0.9.0 to filter in Home Assistant.
+
 ## 0.1.0
 
 - First release: the hub (`bin/iptv_hub.dart`) as a Home Assistant app for
